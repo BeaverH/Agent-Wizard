@@ -1,6 +1,6 @@
 # Agent Wizard
 
-面向企业 Agent 的产品方案与前端交互演示。Builder 构建并交付 Agent，User Portal 围绕任务组织人机协作，Manager 管理资产、访问与治理。
+面向企业 Agent 的产品方案与前端交互演示。Builder 构建并发布 Agent 版本，Project Manager 在所属 Department / Project 内实例化、配置资源预算并授权，User Portal 使用项目已授权实例组织任务协作。
 
 当前产品文档为 [PRD v0.4](agent-wizard-prd-v0.4.docx)，包含 Guardrail 治理、Measure 反馈与整改、Skill 共享能力及验收规则。
 
@@ -19,6 +19,15 @@ npm run dev
 - [User Portal](http://127.0.0.1:18123/#portal/tasks)
 - [Manager](http://127.0.0.1:18123/#management/registry)
 
+## 企业项目交付流程
+
+1. **Builder** 创建与编辑定义，完成开发和防护验证，提交版本审批；批准后发布到 Agent Garden。
+2. **Project Manager** 从 [Agent Garden](http://127.0.0.1:18123/#management/garden) 选择发布版本，为本项目配置实例名称、支持该版本模型的凭据引用与月度预算，确认后创建实例。
+3. **Project Manager** 在 [项目实例](http://127.0.0.1:18123/#management/instances) 中管理启停、使用授权与预算。新实例默认未授权。
+4. **User Portal** 展示项目实例，用户可以申请使用并发起业务任务；不提供实例化、模型凭据或预算配置入口。
+
+发布版本与运行实例分别保存。实例固定发布版本，新版本发布不切换已有实例；Garden 下架不撤销已有实例。当前 Demo 沿用每个 Agent 在本项目一个实例的范围，模型凭据仅保存引用，预算为模拟配置，不产生真实计费。
+
 左下角切换工作区。应用使用 hash 路由，通过 HTTP 服务访问。
 
 ## 演示内容
@@ -35,11 +44,12 @@ cd '.\UI Demo' # 已在 UI Demo 目录时跳过此行
 npm run test:work
 npm run test:governance
 npm run test:skills
+npm run test:instances
 npm run build
 npm run preview
 ```
 
-验证脚本覆盖 185 项协作断言、96 项治理与执行检查点断言，以及 57 项 Skill 断言。生产构建输出至 `UI Demo/dist/`，预览地址为 [127.0.0.1:18124](http://127.0.0.1:18124/)。
+验证脚本覆盖协作、治理与执行检查点、Skill，以及版本发布和项目实例生命周期。生产构建输出至 `UI Demo/dist/`，预览地址为 [127.0.0.1:18124](http://127.0.0.1:18124/)。
 
 ## 项目结构
 
